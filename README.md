@@ -1,6 +1,6 @@
 # VidLimit website
 
-Static site for vidlimit.com. Plain HTML and CSS: no frameworks, no build step, no JavaScript, no cookies, no analytics.
+Static site for vidlimit.com. Plain HTML and CSS: no frameworks, no build step, no cookies, no analytics. The only JavaScript is a small inline script on the landing page that stops the hero video when reduced motion is requested.
 
 ## Structure
 
@@ -23,4 +23,4 @@ Deploy by uploading the folder contents as-is to any static host.
 
 The pages make factual claims about the app (free tier of 5, $9.99 one-time unlock, 0.5 to 2000 MB custom range, presets, macOS 15 minimum, no network entitlement, privacy manifest contents, Help-menu URLs `/support` and `/privacy`). When the app changes, update the site in the same sitting, and the other way round. Source of truth: the app repo's `README.md`, `PROJECT.md` and `PrivacyInfo.xcprivacy`.
 
-Open items are marked with `TODO` comments in the HTML (`grep -rn TODO --include=*.html .`). The landing page has no availability line yet. Once the app is live, add a real Mac App Store link to the hero (the `.soon` pill style in `style.css` can be reused or replaced), using Apple's official badge guidelines, and add a short "Available on the Mac App Store" sentence to the meta, og and twitter descriptions.
+Open items are marked with `TODO` comments in the HTML (`grep -rn TODO --include=*.html .`). VidLimit is on the App Store (one listing for iPhone, iPad, and Mac): https://apps.apple.com/app/vidlimit/id6838068542. The landing page links to it with Apple's official "Download on the App Store" badge (`assets/download-on-the-app-store-white.svg`, used unmodified under Apple's marketing guidelines) and carries the Smart App Banner meta tag.
