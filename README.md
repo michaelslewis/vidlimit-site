@@ -8,6 +8,7 @@ Static site for vidlimit.com. Plain HTML and CSS: no frameworks, no build step, 
 index.html            /          landing page
 support/index.html    /support/  contact email and FAQ
 privacy/index.html    /privacy/  privacy policy
+compress-video-to-25mb/index.html  /compress-video-to-25mb/  how-to landing page
 style.css             shared styles
 favicon.ico           root favicon (also linked from every page)
 assets/               favicons, lockup, hands logo, social image (og-image.png)
