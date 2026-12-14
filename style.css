@@ -43,5 +43,6 @@ footer.site{background:var(--navy);color:var(--white);padding:2rem 0;font-size:.
 footer.site a{color:var(--white)}
 footer.site ul{list-style:none;padding:0;margin:0 0 1rem;display:flex;gap:1.25rem;flex-wrap:wrap}
 footer.site p{margin:.3rem 0;color:#dfe5f1}
+footer.site a[href*="macbase.app"]{display:block;width:fit-content;margin:1.25rem auto 0}
 @media (max-width:30rem){header.site img{height:30px}nav a{margin-left:.9rem}}
 footer.site nav a{margin:0;font-weight:400;text-decoration:underline;border:0}
