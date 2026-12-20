@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Will My Video Fit? Video Size Limit Calculator | VidLimit</title>
+<meta name="description" content="Enter your video's length and a size limit such as 10, 25, or 100 MB. See the bitrate it allows and a rough guide to the resolution you can expect. Runs in your browser.">
+<meta name="theme-color" content="#0B1B3A">
+<meta name="apple-mobile-web-app-title" content="VidLimit">
+<meta name="apple-itunes-app" content="app-id=6838068542, affiliate-data=pt=129847484&amp;ct=guide-fit-banner">
+<link rel="canonical" href="https://vidlimit.com/will-my-video-fit/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VidLimit">
+<meta property="og:title" content="Will My Video Fit? Video Size Limit Calculator | VidLimit">
+<meta property="og:description" content="Enter your video's length and a size limit such as 10, 25, or 100 MB. See the bitrate it allows and a rough guide to the resolution you can expect. Runs in your browser.">
+<meta property="og:url" content="https://vidlimit.com/will-my-video-fit/">
+<meta property="og:image" content="https://vidlimit.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VidLimit logo: two hands squeezing a video player so it fits under a size limit.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Will My Video Fit? Video Size Limit Calculator | VidLimit">
+<meta name="twitter:description" content="Enter your video's length and a size limit such as 10, 25, or 100 MB. See the bitrate it allows and a rough guide to the resolution you can expect. Runs in your browser.">
+<meta name="twitter:image" content="https://vidlimit.com/assets/og-image.png">
+<meta name="twitter:image:alt" content="VidLimit logo: two hands squeezing a video player so it fits under a size limit.">
+<link rel="stylesheet" href="/style.css">
+<style>
+.calc{background:var(--soft);border-radius:12px;padding:1.25rem;margin:1.5rem 0}
+.calc fieldset{border:0;margin:0 0 1rem;padding:0}
+.calc legend{font-weight:700;padding:0;margin-bottom:.4rem}
+.calc .row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end}
+.calc label{display:flex;flex-direction:column;font-size:.95rem;gap:.2rem}
+.calc input{font:inherit;width:7.5rem;padding:.45rem .6rem;border:1px solid #b8c1d3;border-radius:8px;background:#fff;color:var(--ink)}
+.calc .presets{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.6rem}
+.calc button{font:inherit;cursor:pointer;border-radius:8px;padding:.45rem .9rem;border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:600}
+.calc button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.calc button.go{background:var(--amber);border-color:var(--amber);color:var(--navy)}
+.result{border-left:5px solid var(--amber);background:#fff;border-radius:8px;padding:1rem 1.1rem;margin-top:1rem}
+.result.error{border-left-color:#b42318}
+.result p{margin:.3rem 0}
+.result .big{font-size:1.3rem;font-weight:700}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap wide">
+<a href="/" aria-label="VidLimit home"><img src="/assets/vidlimit-wordmark-dark.svg" alt="VidLimit" width="180" height="36"></a>
+<nav aria-label="Main"><a href="/support/">Support</a><a href="/privacy/">Privacy</a></nav>
+</div></header>
+<main><div class="wrap">
+<h1 class="page">Will my video fit?</h1>
+<p>Enter how long your video is and the size limit you need to meet. The calculator works out how much data each second of video can use, and gives a rough idea of the quality you can expect. Everything runs in your browser: nothing is uploaded, and this page sends nothing anywhere.</p>
+
+<form class="calc" id="fit" novalidate>
+<fieldset>
+<legend>Video length</legend>
+<div class="row">
+<label for="min">Minutes<input id="min" name="min" type="number" inputmode="numeric" min="0" step="1" placeholder="0"></label>
+<label for="sec">Seconds<input id="sec" name="sec" type="number" inputmode="numeric" min="0" step="1" placeholder="0"></label>
+</div>
+</fieldset>
+<fieldset>
+<legend>Size limit</legend>
+<div class="presets" role="group" aria-label="Common size limits">
+<button type="button" data-mb="10" aria-pressed="false">10 MB</button>
+<button type="button" data-mb="20" aria-pressed="false">20 MB</button>
+<button type="button" data-mb="25" aria-pressed="true">25 MB</button>
+<button type="button" data-mb="50" aria-pressed="false">50 MB</button>
+<button type="button" data-mb="100" aria-pressed="false">100 MB</button>
+<button type="button" data-mb="custom" aria-pressed="false">Custom</button>
+</div>
+<label for="mb">Limit in MB<input id="mb" name="mb" type="number" inputmode="decimal" min="0" step="any" value="25"></label>
+</fieldset>
+<button type="submit" class="go">Check</button>
+<div id="out" aria-live="polite"></div>
+<noscript><p>This calculator needs JavaScript. You can do the sum by hand using the formula below.</p></noscript>
+</form>
+
+<h2>How the calculation works</h2>
+<p>A file's size is its bitrate multiplied by its length. Turn that around and a size limit tells you the bitrate you can afford:</p>
+<ol>
+<li><strong>Size limit in bits:</strong> MB × 1,000,000 × 8. We use 1 MB = 1,000,000 bytes, the same as VidLimit.</li>
+<li><strong>Total bitrate:</strong> bits ÷ seconds ÷ 1,000, in kilobits per second (kbps), then × 0.97 to leave about 3 percent for the file's container.</li>
+<li><strong>Video bitrate:</strong> total bitrate − 128 kbps, assuming typical stereo audio at 128 kbps.</li>
+</ol>
+<p>For example, a 2-minute video with a 25 MB limit: 25 × 1,000,000 × 8 = 200,000,000 bits; ÷ 120 seconds ÷ 1,000 = 1,667 kbps; × 0.97 = about 1,617 kbps in total; minus 128 for audio leaves about 1,489 kbps for the video.</p>
+
+<h2>Rule of thumb for H.264 video</h2>
+<table>
+<thead><tr><th scope="col">Video bitrate</th><th scope="col">Rough quality</th></tr></thead>
+<tbody>
+<tr><td>Under 300 kbps</td><td>Very low quality, consider trimming</td></tr>
+<tr><td>300 to 800 kbps</td><td>About 360p to 480p</td></tr>
+<tr><td>800 to 1,500 kbps</td><td>About 480p to 720p</td></tr>
+<tr><td>1,500 to 3,500 kbps</td><td>About 720p</td></tr>
+<tr><td>3,500 kbps and up</td><td>About 1080p</td></tr>
+</tbody>
+</table>
+<p class="meta"><small>These bands are rough, for H.264, and results vary with the video. A still shot or a screen recording looks good at a lower bitrate than fast action, and newer codecs such as HEVC usually look sharper at the same bitrate.</small></p>
+
+<h2>If it won't fit</h2>
+<p>Compressing makes a file smaller, but it doesn't make a video shorter. If the bitrate comes out very low, trim the video, split it into parts, or share it as a link instead of a file. On a Mac, QuickTime Player's File &gt; Export As can lower the resolution for free, and Apple Mail's Mail Drop can send a large video as a download link. If you'd rather type the size and let an app work out the rest, VidLimit is one option for Mac, iPhone, and iPad: it runs on your device, and the first 5 compressions are free.</p>
+
+<div class="cta"><a class="store-badge" href="https://apps.apple.com/app/vidlimit-video-compressor/id6838068542?pt=129847484&amp;ct=guide-fit&amp;mt=8"><img src="/assets/download-on-the-app-store-white.svg" alt="Download on the App Store" height="48"></a></div>
+<p class="meta" style="margin-top:1.5rem">Guides by size: <a href="/compress-video-to-10mb/">10 MB</a>, <a href="/compress-video-to-20mb/">20 MB</a>, <a href="/compress-video-to-25mb/">25 MB</a>, <a href="/compress-video-to-50mb/">50 MB</a>, and <a href="/compress-video-to-100mb/">100 MB</a>.</p>
+<p class="meta">Related guides: <a href="/compress-video-for-email/">compress a video for email</a>, <a href="/compress-video-for-discord/">compress a video for Discord</a>, <a href="/compress-video-for-whatsapp/">compress a video for WhatsApp</a>, and <a href="/compress-video-for-text-message/">compress a video for a text message</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap wide">
+<nav aria-label="Footer"><ul><li><a href="/">Home</a></li><li><a href="/support/">Support</a></li><li><a href="/privacy/">Privacy</a></li></ul></nav>
+<p>© 2026 Michael S. Lewis. All rights reserved.</p>
+</div></footer>
+<script>
+/* calc:start */
+function fitCalc(minText, secText, mbText) {
+  var AUDIO_KBPS = 128, OVERHEAD = 0.97;
+  function num(t) {
+    t = String(t == null ? "" : t).trim();
+    if (t === "") return { blank: true, value: 0 };
+    var v = Number(t);
+    return { blank: false, value: v, bad: !isFinite(v) };
+  }
+  var m = num(minText), s = num(secText), mb = num(mbText);
+  if (m.blank && s.blank) return { ok: false, error: "Enter how long your video is, in minutes and seconds." };
+  if (m.bad || s.bad) return { ok: false, error: "The video length needs to be a number, such as 2 minutes and 30 seconds." };
+  if (m.value < 0 || s.value < 0) return { ok: false, error: "The video length can't be negative." };
+  var seconds = m.value * 60 + s.value;
+  if (seconds <= 0) return { ok: false, error: "A video needs to be longer than 0 seconds. Enter its length in minutes and seconds." };
+  if (mb.blank) return { ok: false, error: "Enter a size limit in MB, or pick one of the buttons." };
+  if (mb.bad || mb.value <= 0) return { ok: false, error: "The size limit needs to be a number above 0 MB." };
+  var targetBits = mb.value * 1000000 * 8;
+  var totalKbps = targetBits / seconds / 1000 * OVERHEAD;
+  var videoKbps = totalKbps - AUDIO_KBPS;
+  var guide;
+  if (videoKbps < 300) guide = "Very low quality, consider trimming";
+  else if (videoKbps < 800) guide = "About 360p to 480p";
+  else if (videoKbps < 1500) guide = "About 480p to 720p";
+  else if (videoKbps < 3500) guide = "About 720p";
+  else guide = "About 1080p";
+  return { ok: true, seconds: seconds, limitMB: mb.value, totalKbps: totalKbps, videoKbps: videoKbps, guide: guide, noRoom: videoKbps <= 0 };
+}
+/* calc:end */
+(function () {
+  var form = document.getElementById("fit");
+  if (!form) return;
+  var out = document.getElementById("out"), mbIn = document.getElementById("mb"), minIn = document.getElementById("min"), secIn = document.getElementById("sec");
+  var buttons = form.querySelectorAll(".presets button");
+  var shown = false;
+  function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; return e; }
+  function syncPressed() {
+    var v = mbIn.value.trim(), matched = false;
+    for (var i = 0; i < buttons.length; i++) {
+      var b = buttons[i], on = b.getAttribute("data-mb") === v;
+      if (on) matched = true;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    if (!matched) form.querySelector('[data-mb="custom"]').setAttribute("aria-pressed", "true");
+  }
+  function render() {
+    var r = fitCalc(minIn.value, secIn.value, mbIn.value);
+    out.textContent = "";
+    var box = el("div", r.ok ? "result" : "result error", "");
+    if (!r.ok) {
+      box.appendChild(el("p", "", r.error));
+    } else if (r.noRoom) {
+      box.appendChild(el("p", "big", "This won't fit."));
+      box.appendChild(el("p", "", "At " + r.limitMB + " MB, the audio alone would use up the space for a video this long. Trim the video, split it into parts, or use a higher limit."));
+    } else {
+      box.appendChild(el("p", "big", "Video bitrate: about " + fmt(r.videoKbps) + " kbps"));
+      box.appendChild(el("p", "", "Rule of thumb: " + r.guide + "."));
+      box.appendChild(el("p", "meta", "Total bitrate " + fmt(r.totalKbps) + " kbps, minus 128 kbps for audio. Rough, for H.264; results vary with the video."));
+      box.appendChild(el("p", "meta", "How: " + r.limitMB + " MB × 1,000,000 × 8 = " + fmt(r.limitMB * 8000000) + " bits; ÷ " + fmt(r.seconds) + " seconds ÷ 1,000 × 0.97 = " + fmt(r.totalKbps) + " kbps; − 128 = " + fmt(r.videoKbps) + " kbps for video."));
+    }
+    out.appendChild(box);
+    shown = true;
+  }
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener("click", function () {
+      var v = this.getAttribute("data-mb");
+      if (v === "custom") { mbIn.focus(); mbIn.select(); }
+      else { mbIn.value = v; if (shown) render(); }
+      syncPressed();
+      if (v === "custom") { for (var j = 0; j < buttons.length; j++) buttons[j].setAttribute("aria-pressed", buttons[j] === this ? "true" : "false"); }
+    });
+  }
+  mbIn.addEventListener("input", syncPressed);
+  form.addEventListener("submit", function (e) { e.preventDefault(); render(); });
+})();
+</script>
+<script>(function(){try{var n=navigator,p=n.platform||"";if(!/^Mac/i.test(p)||n.maxTouchPoints>1)return;var go=function(){var l=document.querySelectorAll('a[href*="apps.apple.com"]');for(var i=0;i<l.length;i++){try{var u=new URL(l[i].href);if(u.hostname==="apps.apple.com"&&u.searchParams.get("platform")!=="mac"){u.searchParams.set("platform","mac");l[i].href=u.href}}catch(e){}}};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()}catch(e){}})();</script>
+</body>
+</html>
