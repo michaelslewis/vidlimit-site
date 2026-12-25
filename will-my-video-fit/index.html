@@ -111,7 +111,8 @@
 </div></main>
 <footer class="site"><div class="wrap wide">
 <nav aria-label="Footer"><ul><li><a href="/">Home</a></li><li><a href="/support/">Support</a></li><li><a href="/privacy/">Privacy</a></li></ul></nav>
-<p>© 2026 Michael S. Lewis. All rights reserved.</p>
+<p>© <span id="copyright-year">2026</span> Michael S. Lewis. All rights reserved.</p>
+<script>document.getElementById("copyright-year").textContent=new Date().getFullYear();</script>
 </div></footer>
 <script>
 /* calc:start */
