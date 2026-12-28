@@ -1,6 +1,6 @@
 # VidLimit website
 
-Static site for vidlimit.com. Plain HTML and CSS: no frameworks, no build step, no cookies, no analytics. The only JavaScript is a small inline script on the landing page that stops the hero video when reduced motion is requested.
+Static site for vidlimit.com. Plain HTML and CSS: no frameworks, no build step. This website uses no cookies and no advertising. It uses Cloudflare Web Analytics, a small script that measures page views, referring sites, countries, browsers, and page speed; Cloudflare adds it when serving the pages, so it is not in these files. We don't use it to identify you. The other JavaScript is a few small inline scripts (reduced-motion handling for the hero video, Mac App Store links, the footer year) and the calculator on `/will-my-video-fit/`.
 
 ## Structure
 
